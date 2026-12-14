@@ -1,40 +1,104 @@
 # HomeCartWithCWH
 
-This is an e-commerce website built using the Django web framework, along with Bootstrap for the frontend. It is inspired by the tutorials from the CodeWithHarry YouTube channel.
+A Django-based e-commerce learning project with product browsing, search, order management, order tracking, blog pages, and a checkout flow.
 
-## Introduction
-HomeCartWithCWH is a sample e-commerce website designed to showcase various features commonly found in online shopping platforms. It allows users to browse a variety of products, add items to their cart, proceed to checkout, make payments, track orders, give feedback, explore blog posts, and more.
+## Features in the current codebase
 
-## Features
-- **Product Listing:** Browse through a wide range of products available for purchase.
-- **Shopping Cart:** Add products to the cart for later purchase or removal.
-- **Checkout Process:** Proceed through a secure checkout process to complete the order.
-- **Payment Handling:** Securely process payments using integrated payment gateways.
-- **Order Tracking:** Track the status of orders from placement to delivery.
-- **Feedback Section:** Provide feedback and reviews for products or the overall shopping experience.
-- **About Page:** Learn more about the website, its mission, and the team behind it.
-- **Blog Page:** Explore informative blog posts related to products, industry news, and tips.
-- **Search Functionality:** Easily search for specific products using keywords or filters.
+- **Product catalogue:** Displays products grouped by category.
+- **Search:** Searches product names, descriptions, and categories.
+- **Product details:** Provides an individual product view.
+- **Contact form:** Stores contact submissions.
+- **Orders:** Creates order records and an initial order update during checkout.
+- **Order tracking:** Looks up an order using its ID and email address and returns its update history.
+- **Blog:** Includes a separate Django blog application.
+- **Payment callback flow:** Contains a Paytm integration configured for a staging/local-development setup. This is not production-ready.
+
+## Tech Stack
+
+- **Backend:** Python, Django 3.2
+- **Frontend:** Django templates, HTML, CSS, Bootstrap
+- **Database configuration:** PostgreSQL (configured through environment variables)
+- **Other packages:** psycopg2-binary, python-dotenv, Pillow, cryptography
+
+## Project Structure
+
+```text
+.
+├── blog/          # Blog application
+├── mac/           # Django project settings and URL configuration
+├── payTm/         # Payment checksum helper
+├── shop/          # Products, contact, orders, checkout, and tracking
+├── static/        # Static assets
+├── manage.py
+└── requirements.txt
+```
+
+## Run Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/CodeBLooded-01/E-commerce-website.git
+cd E-commerce-website
+```
+
+### 2. Create and activate a virtual environment
+
+**Windows**
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+**macOS / Linux**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure the database and Django settings
+
+The current settings load values from a local `.env` file. Configure the following variables for your PostgreSQL instance:
+
+```env
+SECRET_KEY=replace_with_a_local_secret
+PG_NAME=your_database_name
+PG_USER=your_database_user
+PG_PASSWORD=your_database_password
+PG_HOST=localhost
+PG_PORT=5432
+```
+
+Create the database before running migrations.
+
+### 5. Apply migrations and start the server
+
+```bash
+python manage.py migrate
+python manage.py runserver
+```
+
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in your browser.
 
 ## Screenshots
-### Welcome Page
-![Welcome Page](https://github.com/ananty1/HomeCartWithCWH/assets/105732693/dc727c5f-dcd4-47c9-80ef-49cd135f4590)
 
-### Our Shopping page
+### Shopping Page
+
 ![Shopping Page](main_page.png)
 
-### Product View detailed
-![Product View](https://github.com/ananty1/HomeCartWithCWH/assets/105732693/dbd5d3a1-ad26-41d1-b871-63a56771e318)
+## Development Notes
 
-### Checkout Page
-![Checkout Page](https://github.com/ananty1/HomeCartWithCWH/assets/105732693/7eecb65b-842a-42ab-8379-76062eb2949d)
+- The repository includes a local SQLite database file, but the active Django settings are configured for PostgreSQL.
+- The payment flow currently uses staging/local-development configuration. Use sandbox credentials only while testing.
+- Before any deployment, move all payment credentials into environment variables, rotate any credentials that have been exposed, set `DEBUG=False`, configure a restricted `ALLOWED_HOSTS`, and review Django's deployment security checklist.
+- Automated test coverage is currently minimal; add tests for checkout, order tracking, product search, and payment callbacks before relying on the application.
 
-### Tracker Page
-![Tracker Page](https://github.com/ananty1/HomeCartWithCWH/assets/105732693/19c9d333-1bb5-4c4b-802c-9f17f04393cf)
+---
 
-### Contact Page
-![Contact Page](https://github.com/ananty1/HomeCartWithCWH/assets/105732693/82cf70ea-af26-4005-89cf-50432cdebecd)
-
-### BlogPage Home
-![Blog Page Home](https://github.com/ananty1/HomeCartWithCWH/assets/105732693/45b03cdc-28c1-4fc8-881d-978482eb0d59)
-
+This project is intended for learning and demonstration. It should not be used to process real customer payments in its current configuration.
